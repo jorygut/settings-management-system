@@ -57,8 +57,15 @@ Open **http://localhost:3000**
 ```
 ## Running Tests
 
+### Backend
 ```bash
 cd backend
 pip install -r requirements.txt
 pytest test_api.py -v
 ```
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm test
