@@ -32,7 +32,12 @@ export default function App() {
 
   const handleDelete = async (uid: string) => {
     await deleteSettings(uid);
-    await loadSettings();
+    const result = await fetchSettings(page, 10);
+    if (result && result.items.length === 0 && page > 1) {
+      setPage(page - 1);
+    } else {
+      setData(result);
+    }
   };
 
   return (
